@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: faculty-details-modify
+  config:
+    # Copy oauth-credentials.yml.example to backend/oauth-credentials.yml and add your Google values.
+    import: optional:file:./oauth-credentials.yml
+  datasource:
+    url: jdbc:h2:file:./data/faculty-erp;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+  sql:
+    init:
+      mode: always
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+
+app:
+  security:
+    frontend-url: http://localhost:5173
+  storage:
+    photo-directory: uploads/faculty-photos
+    max-photo-bytes: 5242880

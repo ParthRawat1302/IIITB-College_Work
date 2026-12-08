@@ -1,0 +1,38 @@
+// Section 09 — Out-of-order responses
+
+// Returns a function `track(promise)`. Every call to track gets a number;
+// only the MOST RECENT call's result counts.
+//   const track = createLatestOnly();
+//   const result = await track(fetchCourses(...));
+//   result → { stale: false, value }  if this was the latest call when it finished
+//          → { stale: true }          if a newer call started meanwhile
+// If the promise rejects: rethrow the error if it's the latest call,
+// otherwise resolve { stale: true } (nobody cares about an old failure).
+export function createLatestOnly() {
+  let latest = 0;
+  return async (promise) => {
+    const id = ++latest;
+    try {
+      const value = await promise;
+      if (id !== latest) return { stale: true };
+      return { stale: false, value };
+    } catch (error) {
+      if (id !== latest) return { stale: true };
+      throw error;
+    }
+  };
+}
+
+// STRETCH — debounce(fn, ms): returns a function that waits until it has NOT
+// been called for `ms` milliseconds, then calls fn once, with the LAST arguments.
+// Typing "learn" fast should search once, for "learn" — not five times.
+export function debounce(fn, ms) {
+  let timer = null;
+  return (...args) => {
+    if (timer !== null) clearTimeout(timer);
+    timer = setTimeout(() => {
+      timer = null;
+      fn(...args);
+    }, ms);
+  };
+}
